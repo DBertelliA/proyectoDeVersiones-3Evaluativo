@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre">Nombre:</string>
+    <string name="genero">Genero</string>
+    <string name="poder">Poder:</string>
+    <string name="edad">Edad:</string>
+    <string name="descripcion">Descripcion:</string>
+    <string name="autor">Autor</string>
+    <string name="borrar">Borrar</string>
+</resources>

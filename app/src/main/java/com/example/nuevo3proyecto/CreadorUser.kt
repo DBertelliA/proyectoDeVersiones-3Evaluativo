@@ -7,18 +7,18 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import com.example.nuevo3proyecto.databinding.ActCreateBinding
+import com.example.nuevo3proyecto.databinding.CreateBinding
 import com.example.nuevo3proyecto.model.User
 
 class CreadorUser : AppCompatActivity(){
-    private lateinit var confB : ActCreateBinding
+    private lateinit var confB : CreateBinding
     private lateinit var shareF : SharedPreferences
     private var holderList : MutableList<String> = mutableListOf<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        confB = ActCreateBinding.inflate(layoutInflater)
+        confB = CreateBinding.inflate(layoutInflater)
         setContentView(confB.root)
 
 

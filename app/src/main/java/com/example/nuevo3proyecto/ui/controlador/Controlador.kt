@@ -1,6 +1,90 @@
 package com.example.nuevo3proyecto.ui.controlador
 
-class Controlador {
+import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.nuevo3proyecto.model.DeltaruneCharacter
+import com.example.nuevo3proyecto.repositorio.DaoPersonajes
+import com.example.nuevo3proyecto.ui.PersonajesFragmentos
+import com.example.nuevo3proyecto.ui.adaptadores.AdaptadorDelPersonaje
+import com.example.nuevo3proyecto.ui.dialogOptions.AddOption
+import com.example.nuevo3proyecto.ui.dialogOptions.DeleteOption
+
+class Controlador (var fragment: PersonajesFragmentos) {
+
+    lateinit var listPersonajes : MutableList<DeltaruneCharacter>
+
+    lateinit var adaptadorDelPersonaje: AdaptadorDelPersonaje
+
+    private lateinit var  layoutManager: LinearLayoutManager
+
+    init {
+       initData()
+    }
+
+    fun initData(){
+        setScrollWithOffsetLY()
+        listPersonajes = DaoPersonajes.DaoP.getPersonajes().toMutableList()
+        initOnClickListener()
+    }
+
+    private fun setScrollWithOffsetLY(){
+        layoutManager = ((fragment as PersonajesFragmentos)).bind.reclidorNecesario.layoutManager as LinearLayoutManager
+    }
+
+    private fun initOnClickListener(){
+        var myActivity = fragment as PersonajesFragmentos
+        myActivity.bind.button.setOnClickListener {
+            addPersonaje()
+        }
+    }
+
+    fun setAdapter(){
+        var myActivity = fragment as PersonajesFragmentos
+
+        adaptadorDelPersonaje = AdaptadorDelPersonaje(
+            listPersonajes,
+            { pos ->
+            delPersonaje(pos) //Eliminará el Personaje seleccionado seleccionado
+            }
+        )
+        myActivity.bind.reclidorNecesario.adapter = adaptadorDelPersonaje
+    }
+
+    fun addPersonaje(){
+        Toast.makeText(fragment.requireContext(), "Cual personaje quieres añadir", Toast.LENGTH_LONG).show()
+        var dialog = AddOption(){ per ->
+            okOnNewPer(per)
+        }
+        dialog.show(fragment.parentFragmentManager, "Añadimos un nuevo personaje")
+    }
+
+    fun delPersonaje(pos : Int){
+        var dialog = DeleteOption(
+            pos,
+            listPersonajes.get(pos).nombre
+        ) {posicion ->
+            okOnDeletePer(posicion)
+        }
+        dialog.show(fragment.parentFragmentManager, "Borraremos el personaje de posición $pos")
+    }
+    private  fun okOnNewPer(delta : DeltaruneCharacter){
+        listPersonajes.add(listPersonajes.size,delta)
+        adaptadorDelPersonaje.notifyItemInserted(listPersonajes.lastIndex)
+        layoutManager.scrollToPositionWithOffset(listPersonajes.lastIndex, 20)
+    }
+
+    private fun okOnDeletePer(pos: Int) {
+        listPersonajes.removeAt(pos)
+        adaptadorDelPersonaje.notifyItemRemoved(pos)  //Notificamos sólo a esa posición
+        Toast.makeText(fragment.requireContext(), "Personaje eliminado", Toast.LENGTH_LONG).show()
+
+    }
+
+
+
+
+
+
 
 
 

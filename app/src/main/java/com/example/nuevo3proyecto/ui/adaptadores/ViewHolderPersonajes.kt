@@ -1,5 +1,6 @@
 package com.example.nuevo3proyecto.ui.adaptadores
 
+import android.util.Log
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.nuevo3proyecto.databinding.MoldeParaCardBinding
@@ -12,18 +13,20 @@ class ViewHolderPersonajes(
 
     //Osea, no solo mapeador, tambien, seteador de valores
     fun mapeador(deltaP : DeltaruneCharacter){
-        binding.nombre.text = deltaP.nombre
-        binding.Genero.text = deltaP.genero
-        binding.Genero.text = deltaP.edad.toString()
-        binding.Genero.text = deltaP.tipo
-        binding.poder.text = deltaP.poder
-        binding.autor.text = deltaP.creador
-        binding.Descipcion.text = deltaP.descripcion
+        Log.d("//Imagen//", deltaP.imagen)
+        binding.nombre.text = "Nombre: " + deltaP.nombre
+        binding.Genero.text = "Genero: " + deltaP.genero
+        binding.edad.text = "Edad: " + deltaP.edad.toString()
+        binding.tipo.text = "Tipo: " + deltaP.tipo
+        binding.poder.text = "Poder: " + deltaP.poder
+        binding.autor.text = "Creador: " + deltaP.creador
+        binding.Descipcion.text = "Descripcion: " + deltaP.descripcion
 
         Glide
             .with(itemView.context)
             .load(deltaP.imagen)
             .centerCrop()
+            .fitCenter()
             .into(binding.imageView)
 
         setIconClickListener()

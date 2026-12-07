@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width ="match_parent"
     android:layout_height ="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,16 +10,16 @@
     app:cardElevation ="10dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="1367dp"
-        android:layout_height="984dp">
+        android:layout_width="match_parent"
+        android:layout_height="352dp">
 
         <TextView
             android:id="@+id/Titulo"
-            android:layout_width="820dp"
-            android:layout_height="104dp"
+            android:layout_width="147dp"
+            android:layout_height="28dp"
             android:gravity="center"
             android:text="Personaje"
-            android:textSize="80dp"
+            android:textSize="20dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -29,118 +28,119 @@
 
         <ImageView
             android:id="@+id/imageView"
-            android:layout_width="416dp"
-            android:layout_height="545dp"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_width="130dp"
+            android:layout_height="182dp"
+            app:layout_constraintBottom_toTopOf="@+id/Descipcion"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.058"
+            app:layout_constraintHorizontal_bias="0.09"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.157"
+            app:layout_constraintTop_toBottomOf="@+id/Titulo"
+            app:layout_constraintVertical_bias="0.416"
             tools:srcCompat="@tools:sample/avatars" />
 
         <TextView
             android:id="@+id/nombre"
-            android:layout_width="203dp"
-            android:layout_height="35dp"
+            android:layout_width="185dp"
+            android:layout_height="37dp"
             android:text="@string/nombre"
-            android:textSize="20dp"
+            android:textSize="13dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.438"
+            app:layout_constraintHorizontal_bias="0.986"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.144" />
+            app:layout_constraintVertical_bias="0.129" />
 
         <TextView
             android:id="@+id/edad"
-            android:layout_width="177dp"
-            android:layout_height="31dp"
+            android:layout_width="193dp"
+            android:layout_height="38dp"
             android:text="@string/edad"
-            android:textSize="20dp"
+            android:textSize="13dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.428"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.393" />
+            app:layout_constraintVertical_bias="0.482" />
 
         <TextView
             android:id="@+id/Genero"
-            android:layout_width="144dp"
-            android:layout_height="31dp"
+            android:layout_width="191dp"
+            android:layout_height="40dp"
             android:text="@string/genero"
-            android:textSize="20dp"
+            android:textSize="13dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.417"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.236" />
+            app:layout_constraintVertical_bias="0.243" />
 
         <TextView
             android:id="@+id/tipo"
-            android:layout_width="182dp"
-            android:layout_height="40dp"
+            android:layout_width="192dp"
+            android:layout_height="38dp"
             android:text="Tipo: "
-            android:textSize="20dp"
+            android:textSize="13dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.43"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.603" />
 
         <TextView
             android:id="@+id/poder"
-            android:layout_width="177dp"
-            android:layout_height="31dp"
+            android:layout_width="192dp"
+            android:layout_height="41dp"
             android:text="@string/poder"
-            android:textSize="20dp"
+            android:textSize="13dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.428"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.311" />
+            app:layout_constraintVertical_bias="0.361" />
 
         <TextView
             android:id="@+id/Descipcion"
-            android:layout_width="177dp"
-            android:layout_height="31dp"
+            android:layout_width="281dp"
+            android:layout_height="94dp"
             android:text="@string/descripcion"
-            android:textSize="20dp"
+            android:textSize="13dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.047"
+            app:layout_constraintHorizontal_bias="0.06"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.644" />
+            app:layout_constraintVertical_bias="0.826" />
 
         <TextView
             android:id="@+id/autor"
-            android:layout_width="177dp"
-            android:layout_height="31dp"
+            android:layout_width="162dp"
+            android:layout_height="16dp"
             android:text="@string/autor"
-            android:textSize="20dp"
+            android:textSize="13dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.047"
+            app:layout_constraintHorizontal_bias="0.068"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.945" />
+            app:layout_constraintVertical_bias="0.952" />
 
         <Button
             android:id="@+id/borrar_b"
-            android:layout_width="378dp"
-            android:layout_height="97dp"
+            android:layout_width="92dp"
+            android:layout_height="42dp"
             android:text="@string/borrar"
-            android:textSize="50dp"
+            android:textSize="15dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.501"
+            app:layout_constraintHorizontal_bias="0.6"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.942" />
+            app:layout_constraintVertical_bias="1.0" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

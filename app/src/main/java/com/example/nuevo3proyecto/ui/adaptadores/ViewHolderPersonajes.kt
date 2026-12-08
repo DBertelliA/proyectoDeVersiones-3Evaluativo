@@ -8,7 +8,8 @@ import com.example.nuevo3proyecto.model.DeltaruneCharacter
 
 class ViewHolderPersonajes(
     var binding : MoldeParaCardBinding,
-    var delete : (Int) -> Unit
+    var delete : (Int) -> Unit,
+    var edit : (Int) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
 
     //Osea, no solo mapeador, tambien, seteador de valores
@@ -33,6 +34,16 @@ class ViewHolderPersonajes(
     }
 
     fun setIconClickListener(){
+
+        binding.editB.setOnClickListener {
+            var pos = bindingAdapterPosition
+
+            if(pos != RecyclerView.NO_POSITION){
+                edit(pos)
+            }
+        }
+
+
         binding.borrarB.setOnClickListener {
             var pos =bindingAdapterPosition
 

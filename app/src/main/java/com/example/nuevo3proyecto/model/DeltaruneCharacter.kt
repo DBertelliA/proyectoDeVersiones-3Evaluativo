@@ -4,7 +4,7 @@ class DeltaruneCharacter (
     var nombre: String,
     var descripcion: String,
     var poder: String,
-    var edad: Int,
+    var edad: String,
     var genero: String,
     var imagen: String,
     var creador: String,

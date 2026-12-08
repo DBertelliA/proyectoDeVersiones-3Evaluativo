@@ -8,7 +8,8 @@ import com.example.nuevo3proyecto.model.DeltaruneCharacter
 
 class AdaptadorDelPersonaje (
     var listPersonajes : MutableList<DeltaruneCharacter>,
-    var deleteClick : (Int) -> Unit
+    var deleteClick : (Int) -> Unit,
+    var editClick : (Int) -> Unit
     ): RecyclerView.Adapter<ViewHolderPersonajes>() {
 
     override fun onCreateViewHolder(
@@ -20,7 +21,8 @@ class AdaptadorDelPersonaje (
 
         return ViewHolderPersonajes(
                 binding,
-                deleteClick
+                deleteClick,
+                editClick
                 )
     }
 

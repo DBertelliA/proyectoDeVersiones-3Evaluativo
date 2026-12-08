@@ -32,7 +32,7 @@ class AddOption (
                     newPersonaje.tipo.isNullOrEmpty()||
                     newPersonaje.genero.isNullOrEmpty()||
                     newPersonaje.creador.isNullOrEmpty()||
-                    newPersonaje.edad < 0
+                    newPersonaje.edad.isNullOrEmpty()
 
                 ){
                     Toast.makeText(
@@ -59,7 +59,7 @@ class AddOption (
             binding.NombreInput.text.toString(),
             binding.DescipcionInput.text.toString(),
             binding.PoderInput.text.toString(),
-            binding.EdadInput.text.toString().toInt(),
+            binding.EdadInput.text.toString(),
             binding.GeneroInput.text.toString(),
             binding.URLInput.text.toString(),
             binding.CreaforInput.text.toString(),

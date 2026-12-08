@@ -16,7 +16,8 @@
         android:id="@+id/imagenTest"
         android:layout_width="match_parent"
         android:layout_height="152dp"
-        tools:srcCompat="@tools:sample/avatars" />
+        tools:srcCompat="@tools:sample/avatars"
+        android:src="@drawable/soul"/>
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"

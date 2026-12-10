@@ -55,5 +55,14 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.789" />
 
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:navGraph="@navigation/nav_my"
+        app:defaultNavHost="true" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

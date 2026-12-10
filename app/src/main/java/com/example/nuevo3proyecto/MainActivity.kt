@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -59,8 +60,15 @@ class MainActivity : AppCompatActivity() {
 //                    replace(R.id.personajesFragmentos, PlaceHolderInit())
 //                    addToBackStack(null)
 //                }
-                val navController = findNavController(R.id.nav_my)
+                val navController = findNavController(R.id.nav_host)
                 navController.navigate(R.id.primero)
+
+
+                confB.usuarioIntro.visibility = View.GONE
+                confB.contraIntro.visibility = View.GONE
+                confB.logIn.visibility = View.GONE
+                confB.crearInter.visibility = View.GONE
+                confB.navHost.visibility = View.VISIBLE
             }else{
                 Toast.makeText(this, "Alguno de los campos es incorrecto", Toast.LENGTH_LONG).show()
             }

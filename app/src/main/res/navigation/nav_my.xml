@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_my"
+    app:startDestination="@id/primero">
+
+    <fragment
+        android:id="@+id/primero"
+        android:name="com.example.nuevo3proyecto."
+        android:label="fragment_primero"
+        tools:layout="@layout/fragment_primero" >
+        <action
+            android:id="@+id/action_primero_to_segundo"
+            app:destination="@id/segundo" />
+    </fragment>
+    <fragment
+        android:id="@+id/segundo"
+        android:name="com.example.nuevo3proyecto."
+        android:label="fragment_segundo"
+        tools:layout="@layout/fragment_segundo" >
+        <action
+            android:id="@+id/action_segundo_to_primero"
+            app:destination="@id/primero" />
+    </fragment>
+</navigation>

@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.nuevo3proyecto.databinding.LoginBinding
+import com.example.nuevo3proyecto.fragmentos.PlaceHolderInit
 import com.example.nuevo3proyecto.funciones.comprobar
 
 class MainActivity : AppCompatActivity() {
@@ -51,6 +52,11 @@ class MainActivity : AppCompatActivity() {
                     listaUsers
                 )
             ){
+                //supportFragmentManager.commit {
+//                    setReorderingAllowed(true)
+//                    replace(R.id.personajesFragmentos, PlaceHolderInit())
+//                    addToBackStack(null)
+//                }
                 var intencion = Intent(this, PlaceHolderInit::class.java).apply {
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP and Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 }

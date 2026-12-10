@@ -15,4 +15,6 @@
     <string name="crear_usuario">Crear usuario</string>
     <string name="volver">Volver</string>
     <string name="borrar_usuarios">Borrar usuarios</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

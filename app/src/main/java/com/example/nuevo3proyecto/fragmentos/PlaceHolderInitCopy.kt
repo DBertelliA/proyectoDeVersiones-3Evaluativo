@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import com.example.nuevo3proyecto.R
 import com.example.nuevo3proyecto.databinding.FragmentPrimeroBinding
 import com.example.nuevo3proyecto.databinding.FragmentSegundoBinding
 
@@ -22,17 +24,19 @@ class PlaceHolderInitCopy : Fragment() {
     ): View? {
         imagen = FragmentSegundoBinding.inflate(inflater,container,false)
 
-        ViewCompat.setOnApplyWindowInsetsListener(imagen.root) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+//        ViewCompat.setOnApplyWindowInsetsListener(imagen.root) { v, insets ->
+//            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+//            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+//            insets
+//        }
         return imagen.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        imagen.Personajes.setOnClickListener {
+            findNavController().navigate(R.id.action_segundo_to_primero)
+        }
 
-        var botonArmas = imagen.Personajes
     }
 }

@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.nuevo3proyecto.MainActivity
 import com.example.nuevo3proyecto.databinding.ActInicioBinding
 import com.example.nuevo3proyecto.ui.controlador.Controlador
 
@@ -31,7 +32,7 @@ class PersonajesFragmentos: Fragment() {
 
     private fun init(){
         initRecyclerView()
-        controlador = Controlador(this)
+        controlador = Controlador(this, requireContext() as MainActivity)
         controlador.setAdapter()
     }
 

@@ -21,6 +21,14 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var listaUsers : MutableList<String>
 
+    fun noMostrarNav() {
+        confB.usuarioIntro.visibility = View.VISIBLE
+        confB.contraIntro.visibility = View.VISIBLE
+        confB.logIn.visibility = View.VISIBLE
+        confB.crearInter.visibility = View.VISIBLE
+        confB.navHost.visibility = View.GONE
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -60,9 +68,9 @@ class MainActivity : AppCompatActivity() {
 //                    replace(R.id.personajesFragmentos, PlaceHolderInit())
 //                    addToBackStack(null)
 //                }
+
                 val navController = findNavController(R.id.nav_host)
                 navController.navigate(R.id.primero)
-
 
                 confB.usuarioIntro.visibility = View.GONE
                 confB.contraIntro.visibility = View.GONE

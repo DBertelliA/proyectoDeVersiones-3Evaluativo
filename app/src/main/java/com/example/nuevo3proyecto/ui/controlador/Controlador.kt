@@ -1,7 +1,9 @@
 package com.example.nuevo3proyecto.ui.controlador
 
+import android.view.View
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.nuevo3proyecto.MainActivity
 import com.example.nuevo3proyecto.model.DeltaruneCharacter
 import com.example.nuevo3proyecto.repositorio.DaoPersonajes
 import com.example.nuevo3proyecto.ui.PersonajesFragmentos
@@ -10,13 +12,14 @@ import com.example.nuevo3proyecto.ui.dialogOptions.AddOption
 import com.example.nuevo3proyecto.ui.dialogOptions.DeleteOption
 import com.example.nuevo3proyecto.ui.dialogOptions.EditField
 
-class Controlador (var fragment: PersonajesFragmentos) {
+class Controlador (var fragment: PersonajesFragmentos, private val mainActivity: MainActivity) {
 
     lateinit var listPersonajes : MutableList<DeltaruneCharacter>
 
     lateinit var adaptadorDelPersonaje: AdaptadorDelPersonaje
 
     private lateinit var  layoutManager: LinearLayoutManager
+
 
     init {
        initData()
@@ -36,6 +39,9 @@ class Controlador (var fragment: PersonajesFragmentos) {
         var myActivity = fragment as PersonajesFragmentos
         myActivity.bind.button.setOnClickListener {
             addPersonaje()
+        }
+        myActivity.bind.botonAtras.setOnClickListener {
+            mainActivity.noMostrarNav()
         }
     }
 

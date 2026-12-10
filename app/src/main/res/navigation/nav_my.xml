@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/primero"
-        android:name="com.example.nuevo3proyecto."
+        android:name="com.example.nuevo3proyecto.fragmentos.PlaceHolderInit"
         android:label="fragment_primero"
         tools:layout="@layout/fragment_primero" >
         <action
@@ -16,7 +16,7 @@
     </fragment>
     <fragment
         android:id="@+id/segundo"
-        android:name="com.example.nuevo3proyecto."
+        android:name="com.example.nuevo3proyecto.fragmentos.PlaceHolderInitCopy"
         android:label="fragment_segundo"
         tools:layout="@layout/fragment_segundo" >
         <action

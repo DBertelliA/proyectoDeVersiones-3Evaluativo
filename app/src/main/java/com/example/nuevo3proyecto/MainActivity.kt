@@ -1,5 +1,6 @@
 package com.example.nuevo3proyecto
 
+import androidx.navigation.fragment.findNavController
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
@@ -9,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.findNavController
 import com.example.nuevo3proyecto.databinding.LoginBinding
 import com.example.nuevo3proyecto.fragmentos.PlaceHolderInit
 import com.example.nuevo3proyecto.funciones.comprobar
@@ -57,10 +59,8 @@ class MainActivity : AppCompatActivity() {
 //                    replace(R.id.personajesFragmentos, PlaceHolderInit())
 //                    addToBackStack(null)
 //                }
-                var intencion = Intent(this, PlaceHolderInit::class.java).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP and Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                }
-                startActivity(intencion)
+                val navController = findNavController(R.id.nav_my)
+                navController.navigate(R.id.primero)
             }else{
                 Toast.makeText(this, "Alguno de los campos es incorrecto", Toast.LENGTH_LONG).show()
             }

@@ -1,5 +1,7 @@
 package com.example.nuevo3proyecto.model
 
+
+//Este objeto tiene como finalidad, el ser un placeHolder que hará referencia a los elementos en otras clases para ser recolectados
 object Argumentos {
 
     var args_nombre = "name"

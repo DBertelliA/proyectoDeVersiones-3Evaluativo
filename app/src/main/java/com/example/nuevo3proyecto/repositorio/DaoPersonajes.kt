@@ -3,7 +3,8 @@ package com.example.nuevo3proyecto.repositorio
 import com.example.nuevo3proyecto.interfaz.InterfaceDao
 import com.example.nuevo3proyecto.model.DeltaruneCharacter
 
-//Toda esta estructura es para conseguir la lista unica de los personajes, siendo que si no existe, se creará y todas las variables apumtarán a la misma zona de memoria si se le setea la lista a mas de 1 variable
+//Toda esta estructura es para conseguir una lista unica de los personajes, siendo que si no existe, se creará y todas las variables apuntarán a la misma zona de memoria
+//si se le setea la lista a mas de 1 variable
 class DaoPersonajes private constructor(): InterfaceDao{
 
     companion object{

@@ -1,5 +1,6 @@
 package com.example.nuevo3proyecto.model
 
+//Mi clase de deltarune character, sin misterio
 class DeltaruneCharacter (
     var nombre: String,
     var descripcion: String,

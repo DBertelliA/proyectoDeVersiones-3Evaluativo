@@ -16,11 +16,20 @@ import com.example.nuevo3proyecto.databinding.LoginBinding
 import com.example.nuevo3proyecto.fragmentos.PlaceHolderInit
 import com.example.nuevo3proyecto.funciones.comprobar
 
+/**
+ * Este es el metodo login y actua como su nombre indica, funciona junto con el archivo candado
+ * meduiante comparacion de contraseñas y una validacion del metodo comprobar alojado en el archivo candado, el login de te
+ * dejará acceder al contenido en caso de que las contraseñas y usuarios del archivo compartido, coincidan con el puesto en los campo
+ * (Cosa importante documentada en codigo)
+ */
 class MainActivity : AppCompatActivity() {
     private lateinit var confB : LoginBinding
 
     private lateinit var listaUsers : MutableList<String>
 
+    /**
+     * Clase que devuelve los estados de los botones y pantalla del login
+     */
     fun noMostrarNav() {
         confB.usuarioIntro.visibility = View.VISIBLE
         confB.contraIntro.visibility = View.VISIBLE
@@ -29,6 +38,9 @@ class MainActivity : AppCompatActivity() {
         confB.navHost.visibility = View.GONE
     }
 
+    /**
+     * Este metodo tiene como intencion la incorporacion de la lista del fichero compartido
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -52,6 +64,11 @@ class MainActivity : AppCompatActivity() {
         start()
     }
 
+    /**
+     * Este metodo obtiene los datos de los campos, para luego compararlos,
+     * en caso de coincidan con el patron que llevo documentando en otras clases,
+     * el login desbloqueará el contenido, en caso contrarion solo te mostrará un mensaje informando de que algo es incorrecto
+     */
     fun start(){
         confB.logIn.setOnClickListener {
             var nombre = confB.usuarioIntro.text.toString()
@@ -63,12 +80,14 @@ class MainActivity : AppCompatActivity() {
                     listaUsers
                 )
             ){
-                //supportFragmentManager.commit {
-//                    setReorderingAllowed(true)
-//                    replace(R.id.personajesFragmentos, PlaceHolderInit())
-//                    addToBackStack(null)
-//                }
-
+                //PARTE IMPORTANTE!!
+                /**
+                 * Puesto que he implmentado un container de fragmentos en el propio mainActivity
+                 * el login actua como capa que cubre el contenido, por lo que para primero obtenerlo
+                 * he tenido que realizar aqui la busqueda del controlador del navegador
+                 * y usarlo aqui, por lo que ahora login requerira de cambios de estado para poder permitirte
+                 * ver el contenido
+                 */
                 val navController = findNavController(R.id.nav_host)
                 navController.navigate(R.id.primero)
 

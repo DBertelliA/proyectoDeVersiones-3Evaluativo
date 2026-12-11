@@ -10,6 +10,14 @@ import com.example.nuevo3proyecto.R
 import com.example.nuevo3proyecto.databinding.ConstructorBinding
 import com.example.nuevo3proyecto.model.DeltaruneCharacter
 
+/**
+ * Esta clase tiene la funcion de generar el constructor que te va a permitir escribir los datos que se
+ * van a mostrar en la siguiente posicion de la lista
+ * se abarca desde:
+ * nombre, descripcion, genero, tipo, poder, creador, edad e URL de una Imagen
+ *
+ * si no rellenas todas menos la imagen , el programa te no te va a agregar los datos y por ende el personaje
+ */
 class AddOption (
     var newPersonaje: (DeltaruneCharacter) -> Unit
 ): DialogFragment() {
@@ -33,7 +41,6 @@ class AddOption (
                     newPersonaje.genero.isNullOrEmpty()||
                     newPersonaje.creador.isNullOrEmpty()||
                     newPersonaje.edad.isNullOrEmpty()
-
                 ){
                     Toast.makeText(
                         requireContext(),
@@ -53,6 +60,9 @@ class AddOption (
             return builder.create()
     }
 
+    /**
+     * Este metodo tiene la intencion de recuperar los datos introducidos del constructor
+     */
     private fun recoverDataL(view : View) : DeltaruneCharacter{
         var binding = ConstructorBinding.bind(view)
         return DeltaruneCharacter(

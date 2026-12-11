@@ -6,6 +6,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.nuevo3proyecto.databinding.MoldeParaCardBinding
 import com.example.nuevo3proyecto.model.DeltaruneCharacter
 
+/**
+ * Esta clase tiene como funcion la adaptacion de los fragmentos que contienen los personajes luego de
+ * obtener tanto la lista mutable de dichos personajes como los metodos necesario para la modificacion
+ * y eliminacion de estos
+ */
 class AdaptadorDelPersonaje (
     var listPersonajes : MutableList<DeltaruneCharacter>,
     var deleteClick : (Int) -> Unit,

@@ -1,5 +1,6 @@
 package com.example.nuevo3proyecto.model
 
+//Mi clase usuario, sin misterio
 class User {
     private lateinit var nombre : String
 

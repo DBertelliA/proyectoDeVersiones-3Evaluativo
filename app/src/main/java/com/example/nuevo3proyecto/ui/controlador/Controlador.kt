@@ -12,12 +12,15 @@ import com.example.nuevo3proyecto.ui.dialogOptions.AddOption
 import com.example.nuevo3proyecto.ui.dialogOptions.DeleteOption
 import com.example.nuevo3proyecto.ui.dialogOptions.EditField
 
+/**
+ * Esta clase tiene como finalidad el control de la mayoria de la logica del programa
+ * abarcando principalmente la logica de los botones, hasta del control de donde van los objetos
+ * y personajes, adaptandolos al formato necesitado y seteandolos al molde
+ */
 class Controlador (var fragment: PersonajesFragmentos, private val mainActivity: MainActivity) {
 
     lateinit var listPersonajes : MutableList<DeltaruneCharacter>
-
     lateinit var adaptadorDelPersonaje: AdaptadorDelPersonaje
-
     private lateinit var  layoutManager: LinearLayoutManager
 
 
@@ -35,6 +38,10 @@ class Controlador (var fragment: PersonajesFragmentos, private val mainActivity:
         layoutManager = ((fragment as PersonajesFragmentos)).bind.reclidorNecesario.layoutManager as LinearLayoutManager
     }
 
+    /**
+     * Este metodo tiene la intencion de setear las funciones de cada boton dentro de
+     * un fragmento
+     */
     private fun initOnClickListener(){
         var myActivity = fragment as PersonajesFragmentos
         myActivity.bind.button.setOnClickListener {
@@ -45,6 +52,11 @@ class Controlador (var fragment: PersonajesFragmentos, private val mainActivity:
         }
     }
 
+    /**
+     * Este adaptador tiene la intencion de proporcionar funcionalidad a los botones
+     * sobre la lista de persobajes seleccionada
+     * Es decir, las funciones actuarán sobre el objeto de la lista del fragmento
+     */
     fun setAdapter(){
         var myActivity = fragment as PersonajesFragmentos
 
@@ -61,6 +73,10 @@ class Controlador (var fragment: PersonajesFragmentos, private val mainActivity:
         myActivity.bind.reclidorNecesario.adapter = adaptadorDelPersonaje
     }
 
+    /**
+     * Este metodo tiene la intencion de llamar al fragmento constructor de nuevos personajes para capturar
+     * la informacion y agregarla a la lista visible
+     */
     fun addPersonaje(){
         Toast.makeText(fragment.requireContext(), "Cual personaje quieres añadir", Toast.LENGTH_LONG).show()
         var dialog = AddOption(){ per ->
@@ -69,6 +85,10 @@ class Controlador (var fragment: PersonajesFragmentos, private val mainActivity:
         dialog.show(fragment.parentFragmentManager, "Añadimos un nuevo personaje")
     }
 
+    /**
+     * Este metodo tiene la intencion de llamar a un AlertDialog que tiene la funcion de
+     * accionar el evento de eliminacion luego de recoger la posicion o no
+     */
     fun delPersonaje(pos : Int){
         var dialog = DeleteOption(
             pos,
@@ -78,6 +98,12 @@ class Controlador (var fragment: PersonajesFragmentos, private val mainActivity:
         }
         dialog.show(fragment.parentFragmentManager, "Borraremos el personaje de posición $pos")
     }
+
+    /**
+     * Este metodo tiene la intencion de llamar a una clase que recupera la informacion de la posicion
+     * y simular que estas editando un personaje, para luego aqui, eliminarlo, recrearlo con los mismos datos
+     * y setearle la misma posicion que tenia con anterioridad
+     */
     fun editPer(pos: Int){
         var editDialog = EditField(listPersonajes.get(pos)){editP ->
             okOnEditPer(editP,pos)
@@ -85,6 +111,16 @@ class Controlador (var fragment: PersonajesFragmentos, private val mainActivity:
         editDialog.show(fragment.parentFragmentManager, "Editamos un personaje")
     }
 
+    /**
+     * Estos tres metodos tienen el objetivo de hacer una funcion que modifique la lista en ese momento
+     * siendo que comparten una estructura muy similifar que abarca desde el agregado de un nuevo personaje
+     * La eliminacion de un personaje
+     * Y la edicion de un personaje
+     * Compoartiendo todos la misma estructura:
+     * Uno hace su funcion ej: lista listPersonajes.add((personaje), posicion (Siempre el ultimo)) o listPersonajes.removeAt(posicion recogida)
+     * Luego en todos, se notifica al adaparador de que se acaba de agregar/eliminar/editar un personaje en tal posicion
+     * Por ultimo, dependiendo de la funcion, se setea/notifica una nueva posicion o la lista simplemente hace el trabajo de eliminar la posicion con una animacion
+     */
     private  fun okOnNewPer(delta : DeltaruneCharacter){
         listPersonajes.add(listPersonajes.size,delta)
         adaptadorDelPersonaje.notifyItemInserted(listPersonajes.lastIndex)

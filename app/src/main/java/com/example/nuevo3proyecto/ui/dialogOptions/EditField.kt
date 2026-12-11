@@ -11,12 +11,18 @@ import com.example.nuevo3proyecto.databinding.ConstructorBinding
 import com.example.nuevo3proyecto.model.Argumentos
 import com.example.nuevo3proyecto.model.DeltaruneCharacter
 
+/**
+ * Esta clase tiene como funcion la edicion de objetos de la lista
+ * Este funciona de tal manera en la que simula la llamada del constructor de caracteristicas, pero
+ * este recupera primero los datos de dicho personaje y luego aplica la logica
+ * de eliminacion y agregado de personajes
+ */
 
 class EditField (
     var personajeDelta : DeltaruneCharacter,
     var updatePD : (DeltaruneCharacter) -> Unit
 ) : DialogFragment(){
-
+    //Todas estas son las referencias del objeto argumento, que se usarán como recuperadores para los datos
     var arg_name : String = Argumentos.args_nombre
     var arg_desc : String = Argumentos.args_desc
     var arg_poder : String = Argumentos.args_poder
@@ -54,6 +60,7 @@ class EditField (
 
         var viewDialogNewPersonaje = inflater.inflate(R.layout.constructor, null)
 
+        //Aqui se prestablecen los datos en el constructor
         setValuesIntoDialog(viewDialogNewPersonaje,arguments)
 
         builder
@@ -89,6 +96,7 @@ class EditField (
         return builder.create()
     }
 
+    //Aqui se obtienen los datos del holder del personaje
     private fun setValuesIntoDialog(viewHolderPersonajes: View, aguments : Bundle?){
         var binding = ConstructorBinding.bind(viewHolderPersonajes)
         if(aguments != null){

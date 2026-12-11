@@ -18,6 +18,11 @@ import com.example.nuevo3proyecto.databinding.FragmentSegundoBinding
 import java.util.Locale
 import kotlin.math.floor
 
+/**
+ * Esta es una clase dedicada a la creacion de la zona de chistes
+ * (Esta clase pertenece a uno de los trabajos que hice con anterioridad)
+ * Ademas, será usada como un fragmento que se mostrará en el main al igual que su original
+ */
 class PlaceHolderInitCopy : Fragment() {
     private lateinit var binding : FragmentSegundoBinding
 
@@ -47,6 +52,7 @@ class PlaceHolderInitCopy : Fragment() {
         return binding.root
     }
 
+    //Da funcion a su unico boton disponible
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.Personajes.setOnClickListener {

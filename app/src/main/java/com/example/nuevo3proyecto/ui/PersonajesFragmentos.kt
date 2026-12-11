@@ -10,6 +10,9 @@ import com.example.nuevo3proyecto.MainActivity
 import com.example.nuevo3proyecto.databinding.ActInicioBinding
 import com.example.nuevo3proyecto.ui.controlador.Controlador
 
+/**
+ * Este es el molde de los personajes que contendra la infroamcion de cada personaje
+ */
 class PersonajesFragmentos: Fragment() {
     lateinit var controlador : Controlador
 

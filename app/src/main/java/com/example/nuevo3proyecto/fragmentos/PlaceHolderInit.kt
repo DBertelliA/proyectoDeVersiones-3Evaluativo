@@ -10,10 +10,11 @@ import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
 import com.example.nuevo3proyecto.databinding.FragmentPrimeroBinding
 
+/**
+ * Metodo que carga el contenido del fragmento del navigation, que luego se contendra en un conteiner que está en el main
+ */
 class PlaceHolderInit : Fragment() {
     private lateinit var imagen : FragmentPrimeroBinding
-
-    private lateinit var navController : NavController
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -30,6 +31,7 @@ class PlaceHolderInit : Fragment() {
         return imagen.root
     }
 
+    //Da funcion a su unico boton disponible
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         imagen.chistes.setOnClickListener {

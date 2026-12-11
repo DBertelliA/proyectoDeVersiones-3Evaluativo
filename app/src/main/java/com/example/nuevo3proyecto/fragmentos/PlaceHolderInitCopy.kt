@@ -56,6 +56,7 @@ class PlaceHolderInitCopy : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.Personajes.setOnClickListener {
+            speakMeDescription(" ")
             findNavController().navigate(R.id.action_segundo_to_primero)
         }
 

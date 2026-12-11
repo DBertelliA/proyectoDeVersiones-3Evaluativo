@@ -1,11 +1,16 @@
 package com.example.nuevo3proyecto
 
+import android.content.Context
 import androidx.navigation.fragment.findNavController
 import android.content.Intent
 import android.content.SharedPreferences
+import android.inputmethodservice.InputMethodService
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +20,7 @@ import androidx.navigation.findNavController
 import com.example.nuevo3proyecto.databinding.LoginBinding
 import com.example.nuevo3proyecto.fragmentos.PlaceHolderInit
 import com.example.nuevo3proyecto.funciones.comprobar
+import java.lang.Thread
 
 /**
  * Este es el metodo login y actua como su nombre indica, funciona junto con el archivo candado
@@ -24,6 +30,8 @@ import com.example.nuevo3proyecto.funciones.comprobar
  */
 class MainActivity : AppCompatActivity() {
     private lateinit var confB : LoginBinding
+
+    private lateinit var handler: Handler
 
     private lateinit var listaUsers : MutableList<String>
 
@@ -60,6 +68,7 @@ class MainActivity : AppCompatActivity() {
         listaUsers = listaUsers.toString().replace(Regex("[\\[\\]]"),"")?.split(",")?.toMutableList() ?: mutableListOf()
 
         Log.d("--Lista obtenida--", listaUsers.toString())
+        handler = Handler(Looper.getMainLooper())
 
         start()
     }
@@ -88,14 +97,28 @@ class MainActivity : AppCompatActivity() {
                  * y usarlo aqui, por lo que ahora login requerira de cambios de estado para poder permitirte
                  * ver el contenido
                  */
+                //Esto es para bajar el teclado en caso de que se quede visible
+                val inm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                inm.hideSoftInputFromWindow(currentFocus?.windowToken, 0)
+
                 val navController = findNavController(R.id.nav_host)
                 navController.navigate(R.id.primero)
+                confB.progressBar2.visibility = View.VISIBLE
 
                 confB.usuarioIntro.visibility = View.GONE
                 confB.contraIntro.visibility = View.GONE
                 confB.logIn.visibility = View.GONE
                 confB.crearInter.visibility = View.GONE
-                confB.navHost.visibility = View.VISIBLE
+
+                Thread{
+                    Thread.sleep(3000)
+                    handler.post{
+                        confB.progressBar2.visibility = View.GONE
+                        confB.navHost.visibility = View.VISIBLE
+                    }
+                }.start()
+
+
             }else{
                 Toast.makeText(this, "Alguno de los campos es incorrecto", Toast.LENGTH_LONG).show()
             }

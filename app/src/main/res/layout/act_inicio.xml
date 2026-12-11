@@ -11,18 +11,28 @@
         android:layout_width="match_parent"
         android:layout_height="780dp" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/button"
         android:layout_width="60dp"
         android:layout_height="42dp"
         android:layout_gravity="right"
-        android:text="+" />
+        android:text="+"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"/>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/botonAtras"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Atras" />
+        android:text="Atras"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false" />
 
 
 </FrameLayout>

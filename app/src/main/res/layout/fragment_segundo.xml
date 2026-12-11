@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/gris_claro"
     tools:context=".fragmentos.PlaceHolderInitCopy">
 
 
@@ -20,11 +21,16 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.498" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnExample"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Escuchar Chiste"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.253"
@@ -33,97 +39,113 @@
         android:layout_gravity="center"
         app:layout_constraintVertical_bias="0.443" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
 
-    <RadioGroup
-        android:id="@+id/grupoChiste"
-        android:layout_width="115dp"
-        android:layout_height="731dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.003">
+        <RadioGroup
+            android:id="@+id/grupoChiste"
+            android:layout_width="101dp"
+            android:layout_height="467dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.003">
 
-        <RadioButton
-            android:id="@+id/radioButton"
-            android:layout_width="match_parent"
-            android:layout_height="51dp"
-            android:text="Chiste1" />
+            <RadioButton
+                android:id="@+id/radioButton"
+                android:layout_width="match_parent"
+                android:layout_height="51dp"
+                android:text="Chiste1" />
 
-        <RadioButton
-            android:id="@+id/radioButton2"
-            android:layout_width="match_parent"
-            android:layout_height="42dp"
-            android:text="chiste2" />
+            <RadioButton
+                android:id="@+id/radioButton2"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:text="chiste2" />
 
-        <RadioButton
-            android:id="@+id/radioButton3"
-            android:layout_width="match_parent"
-            android:layout_height="32dp"
-            android:text="chiste3" />
+            <RadioButton
+                android:id="@+id/radioButton3"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:text="chiste3" />
 
-        <RadioButton
-            android:id="@+id/radioButton4"
-            android:layout_width="match_parent"
-            android:layout_height="38dp"
-            android:text="chiste4" />
+            <RadioButton
+                android:id="@+id/radioButton4"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:text="chiste4" />
 
-        <RadioButton
-            android:id="@+id/radioButton5"
-            android:layout_width="match_parent"
-            android:layout_height="46dp"
-            android:text="chiste5" />
+            <RadioButton
+                android:id="@+id/radioButton5"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:text="chiste5" />
 
-        <RadioButton
-            android:id="@+id/radioButton6"
-            android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:text="chiste6" />
+            <RadioButton
+                android:id="@+id/radioButton6"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="chiste6" />
 
-        <RadioButton
-            android:id="@+id/radioButton7"
-            android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:text="chiste7" />
+            <RadioButton
+                android:id="@+id/radioButton7"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="chiste7" />
 
-        <RadioButton
-            android:id="@+id/radioButton8"
-            android:layout_width="match_parent"
-            android:layout_height="37dp"
-            android:text="chiste8" />
+            <RadioButton
+                android:id="@+id/radioButton8"
+                android:layout_width="match_parent"
+                android:layout_height="37dp"
+                android:text="chiste8" />
 
-        <RadioButton
-            android:id="@+id/radioButton9"
-            android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:text="chiste9" />
+            <RadioButton
+                android:id="@+id/radioButton9"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:text="chiste9" />
 
-        <RadioButton
-            android:id="@+id/radioButton10"
-            android:layout_width="match_parent"
-            android:layout_height="33dp"
-            android:text="chiste10" />
+            <RadioButton
+                android:id="@+id/radioButton10"
+                android:layout_width="match_parent"
+                android:layout_height="33dp"
+                android:text="chiste10" />
 
-        <RadioButton
-            android:id="@+id/radioButton11"
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:text="Aleatorio" />
-    </RadioGroup>
+            <RadioButton
+                android:id="@+id/radioButton11"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:text="Aleatorio" />
+        </RadioGroup>
+    </LinearLayout>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/Personajes"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:text="Personajes" />
+        android:text="Personajes"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"/>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/gunsPlaceHolder"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|right"
-        android:text="Chistes" />
+        android:text="Chistes"
+        android:alpha="0.5"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"/>
 
 </FrameLayout>

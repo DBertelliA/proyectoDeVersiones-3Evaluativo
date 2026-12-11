@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="negro">#121212</color>
+    <color name="gris_oscuro">#252525</color>
+    <color name="gris_medio">#424242</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="gris_claro">#BDBDBD</color>
+    <color name="azul">#2979FF</color>
+    <color name="azul_oscuro">#1565C0</color>
+    <color name="rojo">#E53935</color>
+    <color name="verde">#43A047</color>
+    <color name="amarillo">#FFC107</color>
+</resources>

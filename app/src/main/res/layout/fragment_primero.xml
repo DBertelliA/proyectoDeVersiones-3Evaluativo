@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/gris_medio"
     tools:context=".fragmentos.PlaceHolderInit">
 
     <androidx.fragment.app.FragmentContainerView
@@ -11,19 +12,30 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/placeHP"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:text="Personajes" />
+        android:text="Personajes"
+        android:alpha="0.5"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"/>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/chistes"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|right"
-        android:text="Chistes" />
+        android:text="Chistes"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"/>
 
 
 </FrameLayout>

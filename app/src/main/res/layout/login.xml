@@ -31,11 +31,16 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.31" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/logIn"
         android:layout_width="226dp"
         android:layout_height="83dp"
         android:text="@string/entrar"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s2"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
@@ -43,11 +48,16 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.638" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/crearInter"
         android:layout_width="115dp"
         android:layout_height="66dp"
         android:text="@string/crear"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s2"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
@@ -63,6 +73,17 @@
         android:visibility="gone"
         app:navGraph="@navigation/nav_my"
         app:defaultNavHost="true" />
+
+    <ProgressBar
+        android:id="@+id/progressBar2"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

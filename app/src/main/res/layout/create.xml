@@ -60,22 +60,32 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.153" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/botonCrear"
         android:layout_width="197dp"
         android:layout_height="72dp"
         android:text="@string/crear_usuario"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s2"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.708" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/botonVolver"
         android:layout_width="140dp"
         android:layout_height="62dp"
         android:text="@string/volver"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s2"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
@@ -83,11 +93,16 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.841" />
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/botonBorrar"
         android:layout_width="126dp"
         android:layout_height="72dp"
         android:text="@string/borrar_usuarios"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/boton_s2"
+        android:backgroundTint="@null"
+        android:stateListAnimator="@null"
+        android:textAllCaps="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.056"

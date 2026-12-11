@@ -56,61 +56,61 @@
             app:layout_constraintVertical_bias="0.003">
 
             <RadioButton
-                android:id="@+id/radioButton"
+                android:id="@+id/chiste1"
                 android:layout_width="match_parent"
                 android:layout_height="51dp"
                 android:text="Chiste1" />
 
             <RadioButton
-                android:id="@+id/radioButton2"
+                android:id="@+id/chiste2"
                 android:layout_width="match_parent"
                 android:layout_height="42dp"
                 android:text="chiste2" />
 
             <RadioButton
-                android:id="@+id/radioButton3"
+                android:id="@+id/chiste3"
                 android:layout_width="match_parent"
                 android:layout_height="32dp"
                 android:text="chiste3" />
 
             <RadioButton
-                android:id="@+id/radioButton4"
+                android:id="@+id/chiste4"
                 android:layout_width="match_parent"
                 android:layout_height="38dp"
                 android:text="chiste4" />
 
             <RadioButton
-                android:id="@+id/radioButton5"
+                android:id="@+id/chiste5"
                 android:layout_width="match_parent"
                 android:layout_height="46dp"
                 android:text="chiste5" />
 
             <RadioButton
-                android:id="@+id/radioButton6"
+                android:id="@+id/chiste6"
                 android:layout_width="match_parent"
                 android:layout_height="36dp"
                 android:text="chiste6" />
 
             <RadioButton
-                android:id="@+id/radioButton7"
+                android:id="@+id/chiste7"
                 android:layout_width="match_parent"
                 android:layout_height="36dp"
                 android:text="chiste7" />
 
             <RadioButton
-                android:id="@+id/radioButton8"
+                android:id="@+id/chiste8"
                 android:layout_width="match_parent"
                 android:layout_height="37dp"
                 android:text="chiste8" />
 
             <RadioButton
-                android:id="@+id/radioButton9"
+                android:id="@+id/chiste9"
                 android:layout_width="match_parent"
                 android:layout_height="36dp"
                 android:text="chiste9" />
 
             <RadioButton
-                android:id="@+id/radioButton10"
+                android:id="@+id/chiste10"
                 android:layout_width="match_parent"
                 android:layout_height="33dp"
                 android:text="chiste10" />

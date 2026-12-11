@@ -115,7 +115,7 @@ class PlaceHolderInitCopy : Fragment() {
 
         binding.btnExample.setOnClickListener{
             binding.grupoChiste.setOnCheckedChangeListener { group, checkedId ->
-                selec = checkedId.toString();
+                selec = resources.getResourceEntryName(checkedId)
                 //Toast.makeText(this, seleccionado.text.toString(), Toast.LENGTH_LONG).show()
             }
 
